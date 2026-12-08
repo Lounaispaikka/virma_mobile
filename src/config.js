@@ -211,7 +211,8 @@ export let welcomeContent = {
       bgColor: "#58a291",
       imageName: "",
       internalFunction: "showHelpDialog",
-      externalLink: ""
+      externalLink: "",
+      cardHeight: "80px" // overrides welcomeContent.cardHeight if set
     },
     {
       name: "Lue lisää Virmasta",
@@ -220,7 +221,22 @@ export let welcomeContent = {
       bgColor: "#58a291",
       imageName: "",
       internalFunction: "",
-      externalLink: "https://spark.adobe.com/page/xTQLTjHhUkeqf/"
+      externalLink: "https://spark.adobe.com/page/xTQLTjHhUkeqf/",
+      cardHeight: "80px"
+    },
+    {
+      name: "Luontoon.fi",
+      id: null,
+      columnWidth: 12,
+      bgColor: "#2e7d32",
+      imageName: "",
+      internalFunction: "",
+      externalLink: "https://www.luontoon.fi/",
+      cardHeight: "100px",
+      // optional small text (with optional link) shown below the name
+      subtitle: "Sisältää Virman datat osana Digiretki-projektia",
+      subtitleLink:
+        "https://www.lounaistieto.fi/tietoa-meista/hankkeet/digitaalisen-retkeilydatan-yhteentoimivuuden-kehittaminen-digiretki/"
     }
   ]
 };

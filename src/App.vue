@@ -1611,14 +1611,30 @@
                       "
                       :alt="card.name"
                       class="white--text align-end"
-                      :height="welcomeContent.cardHeight"
+                      :height="card.cardHeight || welcomeContent.cardHeight"
                     >
                       <v-card-title
+                        :class="card.cardHeight ? 'text-subtitle-1 py-2' : ''"
                         style="
                           text-shadow: 1px 0px 3px #000000, 0px 1px 3px #000000;
                         "
                         >{{ card.name }}</v-card-title
                       >
+                      <v-card-subtitle
+                        v-if="card.subtitle"
+                        class="white--text pb-2"
+                      >
+                        <a
+                          v-if="card.subtitleLink"
+                          :href="card.subtitleLink"
+                          target="_blank"
+                          rel="noopener"
+                          class="white--text"
+                          @click.stop
+                          >{{ card.subtitle }}</a
+                        >
+                        <span v-else>{{ card.subtitle }}</span>
+                      </v-card-subtitle>
                     </v-img>
                   </v-card>
                 </v-col>
