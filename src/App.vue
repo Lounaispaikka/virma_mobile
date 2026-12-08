@@ -2080,6 +2080,30 @@
 
                   <v-row class="d-flex align-start">
                     <v-col cols="12" class="d-flex">
+                      <p class="text-justify">
+                        Palvelua on päivitetty osana
+                        <a
+                          href="https://www.lounaistieto.fi/tietoa-meista/hankkeet/digitaalisen-retkeilydatan-yhteentoimivuuden-kehittaminen-digiretki/"
+                          target="_blank"
+                          rel="nofollow noreferrer"
+                          ><b
+                            >Digitaalisen retkeilydatan yhteentoimivuuden
+                            kehittäminen (Digiretki) -hanketta</b
+                          ></a
+                        >
+                        tuomaan tiedot
+                        <a
+                          href="https://www.lipas.fi/"
+                          target="_blank"
+                          rel="nofollow noreferrer"
+                          >Lipas-palvelusta</a
+                        >.
+                      </p>
+                    </v-col>
+                  </v-row>
+
+                  <v-row class="d-flex align-start">
+                    <v-col cols="12" class="d-flex">
                       <div class="ml-10">
                         <p>
                           Tiedustelut sovellukseen liittyen:
