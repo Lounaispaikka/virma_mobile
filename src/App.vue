@@ -2369,10 +2369,60 @@
         </v-card>
       </v-dialog>
     </template>
+
+    <v-snackbar
+      v-model="shareSnackbar.show"
+      :timeout="shareSnackbar.error ? 6000 : 3500"
+      :color="shareSnackbar.error ? 'red darken-2' : 'grey darken-4'"
+      bottom
+      rounded="pill"
+      class="share-snackbar"
+    >
+      <div class="d-flex align-center">
+        <v-icon left :color="shareSnackbar.error ? 'white' : 'green lighten-2'">
+          {{ shareSnackbar.error ? "mdi-alert-circle-outline" : "mdi-check-circle" }}
+        </v-icon>
+        <div class="share-snackbar-text">
+          <div class="font-weight-medium">{{ shareSnackbar.title }}</div>
+          <div v-if="shareSnackbar.url" class="caption text-truncate share-snackbar-url">
+            {{ shareSnackbar.url }}
+          </div>
+        </div>
+      </div>
+      <template v-slot:action="{ attrs }">
+        <v-btn
+          v-if="shareSnackbar.error && shareSnackbar.url"
+          text
+          v-bind="attrs"
+          @click="copyShareLink(shareSnackbar.url)"
+        >
+          Yritä uudelleen
+        </v-btn>
+        <v-btn icon v-bind="attrs" @click="shareSnackbar.show = false" title="Sulje">
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
+      </template>
+    </v-snackbar>
   </v-app>
 </template>
 
 <style>
+.share-snackbar {
+  z-index: 1000 !important;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+}
+.share-snackbar .v-snack__wrapper {
+  min-width: 0;
+  max-width: calc(100vw - 24px);
+}
+.share-snackbar-text {
+  min-width: 0;
+}
+.share-snackbar-url {
+  max-width: 60vw;
+  opacity: 0.75;
+}
+
 html {
   overflow-y: hidden !important;
 }
@@ -2598,6 +2648,7 @@ export default {
   props: {},
 
   data: () => ({
+    shareSnackbar: { show: false, error: false, title: "", url: "" },
     showPosition: { status: false, id: "" },
     keepMapCenteredToPosition: false,
     keepMapRotationNorthUp: true,
@@ -3122,17 +3173,57 @@ export default {
             url: url.toString(),
           };
           if (navigator.share) {
-            navigator.share(shareData);
-          } else {
-            navigator.clipboard.writeText(url.toString()).then(function() {
-                alert('Kopioitu');
-            }, function(err) {
-                console.error(err);
+            navigator.share(shareData).catch((err) => {
+              // User closing the share sheet is not an error
+              if (err && err.name === "AbortError") return;
+              this.copyShareLink(shareData.url);
             });
+          } else {
+            this.copyShareLink(shareData.url);
           }
 
         });
       });
+    },
+
+    copyShareLink: function (link) {
+      const done = () => {
+        this.shareSnackbar = {
+          show: true,
+          error: false,
+          title: "Linkki kopioitu leikepöydälle",
+          url: link,
+        };
+      };
+      const fail = (err) => {
+        console.error(err);
+        this.shareSnackbar = {
+          show: true,
+          error: true,
+          title: "Linkin kopiointi epäonnistui",
+          url: link,
+        };
+      };
+      // Close a possibly open snackbar first so it re-animates
+      this.shareSnackbar.show = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done, fail);
+      } else {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = link;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          ok ? done() : fail(new Error("execCommand copy failed"));
+        } catch (e) {
+          fail(e);
+        }
+      }
     },
 
     googleMaps: function () {
